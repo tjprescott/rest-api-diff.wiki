@@ -2,18 +2,68 @@
 
 Examples of Rules:
 
-1. Ignore parameter `Foo`:
+### 1. Ignore Parameter `Foo` Added:
 
 ```json
 {
-  "name": "ignoreParameterFoo",
-  "reason": "This is a metadata-only parameter that doesn't matter...",
+  "name": "ignoreParameterFooAdded",
+  "reason": "Ignores when we add a Foo parameter to RHS.",
   "result": "noViolation",
-  "criteria": [
+  "conditions": [
+    {
+      "pathIndex": 4,
+      "equals": "parameters"
+    },
+    {
+      "pathIndex": -1,
+      "equals": "Foo"
+    },
+    {
+      "kind": "N"
+    }
   ]
 }
 ```
 
 ```yaml
+- name: ignoreParameterFooAdded
+  reason: Ignores when we add a Foo parameter to RHS.
+  result: noViolation
+  conditions:
+    - pathIndex: 4
+      equals: parameters
+    - pathIndex: -1
+      equals: Foo
+    - kind: 'N'
+```
 
+### 2. Create a Custom Violation Grouping
+
+```json
+{
+  "name": "flagBarChanged",
+  "reason": "Flags when Bar is the target of a diff.",
+  "result": "flagged",
+  "conditions": [
+    {
+      "pathIndex": 4,
+      "equals": "parameters"
+    },
+    {
+      "pathIndex": -1,
+      "equals": "Bar"
+    }
+  ]
+}
+```
+
+```yaml
+- name: flagBarChanged
+  reason: Flags when Bar is the target of a diff.
+  result: flagged
+  conditions:
+    - pathIndex: 4
+      equals: parameters
+    - pathIndex: -1
+      equals: Bar
 ```

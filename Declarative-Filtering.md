@@ -71,3 +71,69 @@ This is not a suppression but is also a very common use for rules. It allows the
     - pathIndex: -1
       equals: Bar
 ```
+
+### 3. Avoid Repetition with OR Logic
+
+Just an example of some of the OR logic. Usually, everything is treated as AND. 
+
+```json
+{
+  "name": "ignoreIrrelevantParameters",
+  "reason": "Ignores when irrelevant documentation parameters change.",
+  "result": "noViolation",
+  "conditions": [
+    {
+      "pathIndex": -1,
+      "equals": ["description", "title", "summary"]
+    }
+  ]
+}
+```
+
+```yaml
+- name: ignoreIrrelevantParameters
+  reason: Ignores when irrelevant documentation parameters change.
+  result: noViolation
+  conditions:
+  - pathIndex: -1
+    equals:
+    - description
+    - title
+    - summary
+```
+
+### 4. More Use of OR Logic
+
+Here, pathIndex uses a slice (-2, -1) to target the last two elements of the path. If either of the last two elements are '$fooboo', then flag  a violation (again, useful for grouping). This would trigger if "$fooboo" were the last added (in which case it would be the last path segement) or a property within "$fooboo" were changed (in which case it would be the second to last path segment). 
+
+```json
+{
+  "name": "flagAnyOfChanged",
+  "reason": "Flags when $fooboo is the target of a diff.",
+  "result": "flagged",
+  "conditions": [
+    {
+      "pathIndex": 4,
+      "equals": "parameters"
+    },
+    {
+      "pathIndex": [
+        -2,
+        -1
+      ],
+      "equals": "$fooboo"
+    }
+  ]
+}
+```
+
+```yaml
+- name: flagAnyOfChanged
+  reason: Flags when $fooboo is the target of a diff.
+  result: flagged
+  conditions:
+    - pathIndex: 4
+      equals: parameters
+    - pathIndex: [-2, -1]
+      equals: "$fooboo"
+```

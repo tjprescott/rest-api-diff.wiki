@@ -4,6 +4,8 @@ Examples of Rules:
 
 ### 1. Ignore Parameter `Foo` Added:
 
+This is a very common type of "ignore" or "suppress" rule. These would be used to drive down the violations detected by the tool, and these rule additions would be reviewed and approved as needed.
+
 ```json
 {
   "name": "ignoreParameterFooAdded",
@@ -38,6 +40,8 @@ Examples of Rules:
 ```
 
 ### 2. Create a Custom Violation Grouping
+
+This is not a suppression but is also a very common use for rules. It allows the tool to group violations and pull them out of the massive heap of "assumed" violations. 100 "assumed" violations may in fact be duplications of 1 issue, so grouping violations (using the `--group-violations` flag) in conjunction with these kinds of rules can help users sort and more quickly address issues in their spec.
 
 ```json
 {

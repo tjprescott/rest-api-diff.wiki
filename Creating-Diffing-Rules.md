@@ -26,7 +26,7 @@ export enum RuleResult {
 
 Rules that implicitly or explicitly return `undefined` will continue processing other rules. If all rules have been processed and no rule could classify the diff as a violation or not, it is assumed to be a violation. Rules may also return a tuple with the result and a custom error message, though generally the diff alone should be sufficient. A rule may require the lhs and/or rhs documents to use in their logic, though most rules do not. 
 
-## Declaration Rules
+## Declarative Rules
 
 The goals of this are to provide tool users a way to quickly create rules (for suppression or grouping) without having to write code using the most common kinds of rule patterns. The expressiveness of the schema is not intended to enable the creation of all kinds of rules, but the key scenarios that are most commonly used. For more complex scenarios, rules written in TypeScript are the way to go. 
 

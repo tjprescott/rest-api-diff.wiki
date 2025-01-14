@@ -43,4 +43,10 @@ The Swagger path here would be `definitions.Foo.properties.name.minLength`. The 
 
 ## Option 3: Target the Transformation Path
 
-The transformation path here would be quite long, something like: `paths.getFoo.get.responses.200.schema.properties.name.minLength`. The benefit is that this should be straightforward to suppress, but the downsides are that the paths are long and if Foo is referenced in several places, you would need several long path names to target them. 
+The transformation path here would be quite long, something like: `paths.getFoo.get.responses.200.schema.properties.name.minLength`. The benefit is that this should be straightforward to suppress, but the downsides are that the paths are long and if Foo is referenced in several places, you would need several long path names to target them. For example, if Foo were also a body parameter in a PUT, as well as the return type for that operation, you'd need the following suppressions:
+
+`paths.getFoo.get.responses.200.schema.properties.name.minLength`
+`paths.createFoo.put.parameters.body.schema.properties.name.minLength`
+`paths.createFoo.put.responses.200.schema.properties.name.minLength`
+
+This would become quite cumbersome and confusing. It would also require the user to navigate the `diff.json` file to construct the path, when it would likely be more natural to navigate the source Swagger structure.

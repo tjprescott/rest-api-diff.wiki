@@ -31,9 +31,9 @@ The intended flow is:
 1. Service team runs `tsp-client convert` to convert their Swagger to TypeSpec.
 2. Service team runs `tsp-client compare` and gets its initial set of diffs.
 3. Service team iterates on the TypeSpec to drive the diff down to (ideally) zero by any of the following:
-  i. Fixing the TypeSpec so there is no relevant diff with the TypeSpec-generated Swagger
-  ii. Adding rules to the base tool to ignore patterns that are semantically equivalent
-  iii. Adding custom rules to either group diffs into more manageable categories or suppressing them
+    1. Fixing the TypeSpec so there is no relevant diff with the TypeSpec-generated Swagger
+    2. Adding rules to the base tool to ignore patterns that are semantically equivalent
+    3. Adding custom rules to either group diffs into more manageable categories or suppressing them
      from the diff
 4. Once `tsp-client compare` says the two specs are equivalent, have the spec reviewed.
 5. Reviewers must approve any new filtering rules.

@@ -41,6 +41,8 @@ For this reason, this approach is non-ideal.
 
 The Swagger path here would be `definitions.Foo.properties.name.minLength`. The benefit here is that because rest-api-diff expands references in place during the transformation, it would be possible to propagate the suppression as well. The downside is that this would likely be the most difficult to implement.
 
+It should only be necessary to target the path. 
+
 ## Option 3: Target the Transformation Path
 
 The transformation path here would be quite long, something like: `paths.getFoo.get.responses.200.schema.properties.name.minLength`. The benefit is that this should be straightforward to suppress, but the downsides are that the paths are long and if Foo is referenced in several places, you would need several long path names to target them. For example, if Foo were also a body parameter in a PUT, as well as the return type for that operation, you'd need the following suppressions:
